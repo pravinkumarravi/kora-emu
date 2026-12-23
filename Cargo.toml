@@ -1,0 +1,29 @@
+[package]
+name = "kora-emu"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0 OR MIT"
+
+[lib]
+name = "kora_emu_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "kora-emu-cli"
+path = "src/main.rs"
+
+[dependencies]
+vm-isa = { path = "../KoraVM/crates/vm-isa" }
+vm-core = { path = "../KoraVM/crates/vm-core" }
+vm-interp = { path = "../KoraVM/crates/vm-interp" }
+vm-jit = { path = "../KoraVM/crates/vm-jit", features = ["jit", "aot"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
